@@ -1,0 +1,5 @@
+The image illustrates the process of an online payment transaction involving multiple parties. It starts with a "Customer" who submits a payment, which is then handled by an "E-commerce" platform. The e-commerce platform contacts a "Payment Gateway" (represented by logos of Stripe and PayPal) to process the payment and receives a response.
+
+Next, the payment gateway interacts with a "Payment Processor" to confirm the payment, sending the necessary details to a "Bank" for payment settlement. The bank then processes the transaction and sends a response back to the payment processor, which in turn confirms the payment to the e-commerce platform. Finally, the customer receives a response regarding the payment status.
+
+Overall, the image depicts the flow of communication and steps involved in processing an online payment, highlighting the roles of the customer, e-commerce platform, payment gateway, payment processor, and bank.

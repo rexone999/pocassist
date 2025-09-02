@@ -1,0 +1,14 @@
+The image presents a flowchart detailing the e-commerce process flow. It outlines the steps involved from the creation of a shopping cart to the order confirmation and shipment processes. 
+
+1. **Cart Creation**: The process begins with the creation of a shopping cart.
+2. **Start Checkout**: The customer then initiates the checkout process.
+3. **Add Address**: The next step is to enter the shipping address.
+4. **Add Payment**: Customers provide payment information.
+5. **Order Created**: An order is generated after the previous steps are completed.
+6. **Order Processing**: This includes an inventory check and potentially splitting the shipment if necessary.
+7. **Shipment Released**: Once processing is complete, the shipment is released.
+8. **Add to Picklist**: The order details are added to a packing list.
+9. **Order Confirmation**: The customer receives confirmation of their order.
+10. **Returns/Exchanges**: The process also includes options for returns and exchanges.
+
+The flowchart integrates various systems such as ERP (Enterprise Resource Planning), DAM (Digital Asset Management), PIM (Product Information Management), and CRM (Customer Relationship Management) which interact with customer services throughout the process. Additionally, there is a mention of tracking, indicating that customers can track their orders.

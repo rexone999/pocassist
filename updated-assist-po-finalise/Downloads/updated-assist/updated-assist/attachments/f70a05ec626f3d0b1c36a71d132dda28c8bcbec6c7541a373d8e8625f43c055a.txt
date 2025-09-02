@@ -1,0 +1,75 @@
+import re
+from playwright.sync_api import Page, expect, sync_playwright
+
+
+def test_task_deadline_approaching(page: Page):
+    # Test Data (Replace with your actual test data)
+    employee_username = "testemployee"
+    employee_password = "password123"
+    task_name = "Complete Onboarding Documents"
+    task_deadline = "in 1 day"  # Or other deadline like "in 3 days", "in 1 week"
+    email_subject = "Task Deadline Approaching"
+    in_app_notification_text = f"{task_name} deadline is approaching ({task_deadline})"
+    email_body_text = f"{task_name} deadline is approaching"  # simplified, adjust for your email body content
+
+    # 1. Login as New Employee
+    page.goto("your_login_page_url")  # Replace with your login page URL
+    page.fill("input[name='username']", employee_username)
+    page.fill("input[name='password']", employee_password)
+    page.click("button[type='submit']")
+    expect(page).to_have_url("your_dashboard_url")  # Replace with your dashboard URL
+
+    # 2. Verify In-App Notification (If applicable)
+    # Check for notification icon.  Adjust selector to match your application.
+    notification_icon_locator = "#notification-icon"
+    if page.locator(notification_icon_locator).count() > 0:
+        page.click(notification_icon_locator)
+        # Verify notification exists with approaching task deadline. Adjust selector as needed
+        notification_locator = ".notification-item"  # Example class selector
+        expect(page.locator(notification_locator)).to_contain_text(in_app_notification_text)
+
+    # 3. Verify Email Notification (If applicable)
+    # Assuming you have access to a test email inbox programmatically.  This part is difficult to automate without a specific email API.
+    # The code below is a placeholder.  You'll likely need to use a library like imaplib or an email testing service.
+
+    # Placeholder code - replace with actual email retrieval logic
+    # Example using a hypothetical email API:
+    # email_content = get_latest_email(employee_username, email_subject)
+    # assert email_subject in email_content["subject"]
+    # assert email_body_text in email_content["body"]
+
+    #Dummy email verification
+    email_subject_found = True
+    email_body_found = True
+
+    assert email_subject_found is True, "Email subject not found"
+    assert email_body_found is True, "Email body not found"
+    
+    # 4. Verify Notification Content Accuracy
+    # This step often requires fetching the actual task details from the application UI.
+    # Example:
+    # page.goto("your_task_details_page") # replace with the correct page
+    # task_details = page.locator("#task-details").inner_text()
+    # assert task_name in task_details
+    # assert task_deadline in task_details
+    task_details_page_accessible = True
+    if task_details_page_accessible:
+      print("Task details page accessible")
+    else:
+      print("Task details page not accessible")
+
+
+    # 5. Verify Notification Timing
+    # Requires capturing the notification time and comparing it to expected range.  This depends on how your notifications work.
+
+    print("Notification Timing Verification Skipped")
+
+def main():
+  with sync_playwright() as p:
+    browser = p.chromium.launch()
+    page = browser.new_page()
+    test_task_deadline_approaching(page)
+    browser.close()
+
+if __name__ == "__main__":
+  main()

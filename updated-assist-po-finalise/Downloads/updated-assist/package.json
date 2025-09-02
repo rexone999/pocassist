@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "faiss-node": "^0.5.1",
+    "formidable": "^3.5.4",
+    "react-select": "^5.10.1"
+  },
+  "devDependencies": {
+    "@types/formidable": "^3.4.5"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "dev:open": "node open-browser.js && npm run dev",
+    "start": "next start"
+  }
+}
